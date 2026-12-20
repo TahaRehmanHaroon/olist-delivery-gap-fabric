@@ -1,0 +1,252 @@
+table _Measures
+	lineageTag: 6820d5b3-aa89-4fac-be14-906e859969a5
+
+	measure Orders = COUNTROWS ( gold_fact_orders )
+		formatString: #,0
+		displayFolder: C1. Base Measures
+		lineageTag: fa7ae539-be77-4d4a-9244-e6fd887966e1
+
+	measure 'Late Orders' = SUM ( gold_fact_orders[is_late] )
+		formatString: #,0
+		displayFolder: C1. Base Measures
+		lineageTag: 9dca7b53-3218-4be8-9f42-07fae2a27484
+
+	measure 'Late Rate' = DIVIDE ( [Late Orders], [Orders] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: C1. Base Measures
+		lineageTag: b09a8c44-55d8-4102-9c4a-c9385e71a613
+
+	measure 'Median Delivery Days' = MEDIAN ( gold_fact_orders[delivery_days] )
+		formatString: #,0
+		displayFolder: C1. Base Measures
+		lineageTag: 779eca2a-7eb8-4c37-b191-4bbbb190e41c
+
+	measure 'Median Promised Days' = MEDIAN ( gold_fact_orders[estimated_days] )
+		formatString: #,0
+		displayFolder: C1. Base Measures
+		lineageTag: afceb97c-82eb-40ff-8b89-32f302205627
+
+	measure 'Avg Review Score' = AVERAGE ( gold_fact_orders[review_score] )
+		formatString: #,0
+		displayFolder: C1. Base Measures
+		lineageTag: 31d69945-ecd6-469c-9fdc-63c10d24b764
+
+	measure 'Low Review Rate' = AVERAGE ( gold_fact_orders[low_review] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: C1. Base Measures
+		lineageTag: f90ed53c-26b7-4785-b8c5-3cf4e463a54e
+
+	measure 'Orders Focus' = CALCULATE ( [Orders], REMOVEFILTERS ( gold_dim_region ), gold_dim_region[is_focus_region] = 1 )
+		formatString: #,0
+		displayFolder: C2. Focus vs Reference
+		lineageTag: 3bd3c8f7-eaf1-4a46-a6d3-2616077de4a1
+
+	measure 'Orders Reference' = CALCULATE ( [Orders], REMOVEFILTERS ( gold_dim_region ), gold_dim_region[is_reference_region] = 1 )
+		formatString: #,0
+		displayFolder: C2. Focus vs Reference
+		lineageTag: 59fdf31c-427f-4397-b633-c31510465c94
+
+	measure 'Late Orders Focus' = CALCULATE ( [Late Orders], REMOVEFILTERS ( gold_dim_region ), gold_dim_region[is_focus_region] = 1 )
+		formatString: #,0
+		displayFolder: C2. Focus vs Reference
+		lineageTag: a2dceda2-d309-4d95-89e1-5d3bad80a67b
+
+	measure 'Late Rate Focus' = CALCULATE ( [Late Rate], REMOVEFILTERS ( gold_dim_region ), gold_dim_region[is_focus_region] = 1 )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: C2. Focus vs Reference
+		lineageTag: 28738a37-e838-48aa-a98e-00342719a41a
+
+	measure 'Late Rate Reference' = CALCULATE ( [Late Rate], REMOVEFILTERS ( gold_dim_region ), gold_dim_region[is_reference_region] = 1 )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: C2. Focus vs Reference
+		lineageTag: b8a2d721-5120-45a4-a67a-b47a9d6df895
+
+	measure 'Late Rate Gap pp' = ( [Late Rate Focus] - [Late Rate Reference] ) * 100
+		formatString: #,0
+		displayFolder: C2. Focus vs Reference
+		lineageTag: 84844efa-e905-4efe-b0cb-a081c4550588
+
+	measure 'Median Days Focus' = CALCULATE ( [Median Delivery Days], REMOVEFILTERS ( gold_dim_region ), gold_dim_region[is_focus_region] = 1 )
+		formatString: #,0
+		displayFolder: C2. Focus vs Reference
+		lineageTag: f7dc2cf4-56ec-485f-a1ca-6261cc0eee34
+
+	measure 'Median Days Reference' = CALCULATE ( [Median Delivery Days], REMOVEFILTERS ( gold_dim_region ), gold_dim_region[is_reference_region] = 1 )
+		formatString: #,0
+		displayFolder: C2. Focus vs Reference
+		lineageTag: 3386dc1d-d43b-4cd3-8c67-ac02a61b1d77
+
+	measure 'Median Days Gap' = [Median Days Focus] - [Median Days Reference]
+		formatString: #,0
+		displayFolder: C2. Focus vs Reference
+		lineageTag: fdc3511f-bad7-4968-a95c-c651219b0f6e
+
+	measure 'Review Focus' = CALCULATE ( [Avg Review Score], REMOVEFILTERS ( gold_dim_region ), gold_dim_region[is_focus_region] = 1 )
+		formatString: #,0
+		displayFolder: C2. Focus vs Reference
+		lineageTag: b044c6e3-e9e0-4e03-a5c8-3e4d45a8316d
+
+	measure 'Review Reference' = CALCULATE ( [Avg Review Score], REMOVEFILTERS ( gold_dim_region ), gold_dim_region[is_reference_region] = 1 )
+		formatString: #,0
+		displayFolder: C2. Focus vs Reference
+		lineageTag: 339c67db-6741-4d64-9229-e62288c42193
+
+	measure 'Review Gap' = [Review Focus] - [Review Reference]
+		formatString: #,0
+		displayFolder: C2. Focus vs Reference
+		lineageTag: 2160afb4-bc03-4433-a6d7-21b67e1afb57
+
+	measure 'Orders Focus Local Seller' = CALCULATE ( [Orders], REMOVEFILTERS ( gold_dim_region ), gold_dim_region[is_focus_region] = 1, gold_fact_orders[same_region] = 1 )
+		formatString: #,0
+		displayFolder: C3. Seller Location
+		lineageTag: 2e283b84-2389-47db-8d57-ba81d3495742
+
+	measure 'Local Seller Share Focus' = DIVIDE ( [Orders Focus Local Seller], [Orders Focus] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: C3. Seller Location
+		lineageTag: 8d572dea-08ea-4b99-ba30-74e38c689388
+
+	measure 'Late Rate Focus Local Seller' = CALCULATE ( [Late Rate], REMOVEFILTERS ( gold_dim_region ), gold_dim_region[is_focus_region] = 1, gold_fact_orders[same_region] = 1 )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: C3. Seller Location
+		lineageTag: 84b3a2eb-8309-4ed5-b9bc-3a98144d3416
+
+	measure 'Late Rate Focus Other Seller' = CALCULATE ( [Late Rate], REMOVEFILTERS ( gold_dim_region ), gold_dim_region[is_focus_region] = 1, gold_fact_orders[same_region] = 0 )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: C3. Seller Location
+		lineageTag: 60b9fb87-1679-45a0-9324-498e73760322
+
+	measure 'Median Days Focus Local Seller' = CALCULATE ( [Median Delivery Days], REMOVEFILTERS ( gold_dim_region ), gold_dim_region[is_focus_region] = 1, gold_fact_orders[same_region] = 1 )
+		formatString: #,0
+		displayFolder: C3. Seller Location
+		lineageTag: 4f980c15-966a-4619-8f6d-6d9b3a3e9810
+
+	measure 'Median Days Focus Other Seller' = CALCULATE ( [Median Delivery Days], REMOVEFILTERS ( gold_dim_region ), gold_dim_region[is_focus_region] = 1, gold_fact_orders[same_region] = 0 )
+		formatString: #,0
+		displayFolder: C3. Seller Location
+		lineageTag: 99e2e034-9471-41df-86c1-d9084ef1c489
+
+	measure 'Share of Focus Late Orders' = DIVIDE ( CALCULATE ( [Late Orders], gold_dim_region[is_focus_region] = 1 ), [Late Orders Focus] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: C3. Seller Location
+		lineageTag: 0ab9750d-4dc7-42bc-9b3a-d84a33f0b597
+
+	measure 'Late Orders Per Year Today' = CALCULATE ( SUM ( gold_impact_summary[late_orders_per_year] ), gold_impact_summary[scenario_key] = "TODAY" )
+		formatString: #,0
+		displayFolder: C4. Impact Sizing
+		lineageTag: 869e6973-8862-4fc6-b189-bf64f1dbb82c
+
+	measure 'Avoided Fix A' = CALCULATE ( SUM ( gold_impact_summary[avoided_per_year] ), gold_impact_summary[scenario_key] = "A" )
+		formatString: #,0
+		displayFolder: C4. Impact Sizing
+		lineageTag: 7aa752a7-208b-4b0f-a3cb-9cee1ec77b56
+
+	measure 'Share Avoided Fix A' = DIVIDE ( [Avoided Fix A], [Late Orders Per Year Today] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: C4. Impact Sizing
+		lineageTag: d05eb62c-ca9e-4474-98cc-6938a0c51a3d
+
+	measure 'Late Rate After Fix A' = CALCULATE ( SUM ( gold_impact_summary[northeast_late_rate] ), gold_impact_summary[scenario_key] = "A" )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: C4. Impact Sizing
+		lineageTag: b28ebe4b-ca40-44e6-bfc7-47c8a6df81ff
+
+	measure 'Extra Promise Days' = MAX ( gold_impact_promise[extra_days] )
+		formatString: #,0
+		displayFolder: C4. Impact Sizing
+		lineageTag: 2dbf5f46-a870-4b0f-8d86-dd6a84386f4b
+
+	measure 'Promise Days Today' = MAX ( gold_impact_promise[promise_days_today] )
+		formatString: #,0
+		displayFolder: C4. Impact Sizing
+		lineageTag: 70f76aff-f99a-44f9-9659-25c8bb8e547a
+
+	measure 'Promise Days After' = MAX ( gold_impact_promise[promise_days_after] )
+		formatString: #,0
+		displayFolder: C4. Impact Sizing
+		lineageTag: 06378915-75e0-4a34-9ac3-268555558323
+
+	measure 'Promise Days Southeast' = MAX ( gold_impact_promise[promise_days_southeast] )
+		formatString: #,0
+		displayFolder: C4. Impact Sizing
+		lineageTag: ee710c9d-0d0a-4708-aa30-d4443f9c3d27
+
+	measure 'Share Orders Long Routes' = MAX ( gold_impact_promise[share_of_northeast_orders_on_long_routes] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: C4. Impact Sizing
+		lineageTag: 98dc8096-de83-456e-80cd-ec6752e38617
+
+	measure 'Avoided Fix B Headline' = CALCULATE ( SUM ( gold_impact_summary[avoided_per_year] ), gold_impact_summary[scenario_key] = "B_10" )
+		formatString: #,0
+		displayFolder: C4. Impact Sizing
+		lineageTag: ab0074c9-b45c-42bb-92cc-0fa473398a3b
+
+	measure 'Avoided Fix B Low Headline' = CALCULATE ( SUM ( gold_impact_fix_b[late_orders_avoided_low] ), gold_impact_fix_b[shift_points] = 10 )
+		formatString: #,0
+		displayFolder: C4. Impact Sizing
+		lineageTag: 60095cb7-7036-4210-b352-0e620cc8ff60
+
+	measure 'Share Avoided Fix B Headline' = DIVIDE ( [Avoided Fix B Headline], [Late Orders Per Year Today] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: C4. Impact Sizing
+		lineageTag: 3d698dc9-76b3-40d0-b0d2-fd5bf109748f
+
+	measure 'Orders Moved Headline' = CALCULATE ( SUM ( gold_impact_fix_b[orders_moved_per_year] ), gold_impact_fix_b[shift_points] = 10 )
+		formatString: #,0
+		displayFolder: C4. Impact Sizing
+		lineageTag: 07f51f35-1384-43c4-86ff-0803560b3280
+
+	measure 'Sellers Needed Headline' = CALCULATE ( SUM ( gold_impact_fix_b[northeast_sellers_needed_at_typical_volume] ), gold_impact_fix_b[shift_points] = 10 )
+		formatString: #,0
+		displayFolder: C4. Impact Sizing
+		lineageTag: ece41acc-a699-4f30-a4d6-e6188db885ce
+
+	measure 'Seller Region Share Focus' =
+			DIVIDE (
+			    CALCULATE ( [Orders], REMOVEFILTERS ( gold_dim_region ), gold_dim_region[is_focus_region] = 1 ),
+			    CALCULATE ( [Orders], REMOVEFILTERS ( gold_dim_region ), REMOVEFILTERS ( gold_fact_orders[seller_region] ), gold_dim_region[is_focus_region] = 1 )
+			)
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		lineageTag: 46c85bf7-45fe-49b3-bc08-7ccd0e040da6
+
+	measure 'Late Rate Reference Local Seller' =
+			CALCULATE (
+			    [Late Rate],
+			    REMOVEFILTERS ( gold_dim_region ),
+			    gold_dim_region[is_reference_region] = 1,
+			    gold_fact_orders[same_region] = 1
+			)
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		lineageTag: bc8df993-3e16-4ea4-a809-5766e42c5b4e
+
+	measure 'Fix A Curve Late Rate' = SUM ( gold_impact_fix_a[northeast_late_rate] )
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		lineageTag: 67d35792-a686-492a-8793-3742661156c9
+
+	measure 'Fix B Orders Moved' = SUM ( gold_impact_fix_b[orders_moved_per_year] )
+		formatString: #,0
+		lineageTag: e5c5d5bb-fa69-4b08-9517-15a7aa54fe36
+
+	measure 'Fix B Sellers Needed' = SUM ( gold_impact_fix_b[northeast_sellers_needed_at_typical_volume] )
+		formatString: #,0
+		lineageTag: dac51f3a-3e7f-4b27-a0e1-80bff003efaf
+
+	measure 'Fix B Avoided Expected' = SUM ( gold_impact_fix_b[late_orders_avoided_expected] )
+		formatString: #,0
+		lineageTag: e64367de-2385-47d2-a408-abdf21219af4
+
+	measure 'Fix B Avoided Low' = SUM ( gold_impact_fix_b[late_orders_avoided_low] )
+		formatString: #,0
+		lineageTag: 747f7966-e7e0-4beb-9748-fd8efe4e87f1
+
+	column keep
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: c8fcb05f-13ff-45c6-a75d-18d1c07d9acb
+		isNameInferred
+		sourceColumn: [keep]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("keep", BLANK())
+

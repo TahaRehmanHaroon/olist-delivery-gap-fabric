@@ -1,0 +1,128 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "147662ed88c9402f810a",
+  "position": {
+    "x": 44,
+    "y": 670,
+    "z": 230,
+    "height": 24,
+    "width": 1192,
+    "tabOrder": 230
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Changes the promise, not delivery speed. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "7.9pt",
+                      "color": "#16202C"
+                    }
+                  },
+                  {
+                    "value": "The effect of a longer promise on sales cannot be measured with this data.   ",
+                    "textStyle": {
+                      "fontSize": "7.9pt",
+                      "color": "#16202C"
+                    }
+                  },
+                  {
+                    "value": "The fixes overlap. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "7.9pt",
+                      "color": "#16202C"
+                    }
+                  },
+                  {
+                    "value": "Results are not added together.",
+                    "textStyle": {
+                      "fontSize": "7.9pt",
+                      "color": "#16202C"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

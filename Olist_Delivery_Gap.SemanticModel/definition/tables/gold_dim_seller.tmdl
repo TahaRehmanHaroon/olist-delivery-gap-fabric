@@ -1,0 +1,108 @@
+table gold_dim_seller
+	lineageTag: 60f7efb4-4a01-4d30-a07b-07f5b833762f
+
+	column seller_id
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: b1e12e9a-b760-4f39-aa52-9477da3a9d78
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: ca286616-00f2-4c40-ae61-d3462c3f15a0
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: 0047ae10-9e61-4506-9f73-2b1e41734491
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_region
+		dataType: string
+		lineageTag: a2465796-bbfc-43f9-95e0-d38acaadba1e
+		summarizeBy: none
+		sourceColumn: seller_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_zip_code_prefix
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 184c5d7b-0653-4e2e-8459-0755b2a5ac59
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_lat
+		dataType: double
+		lineageTag: 38f564aa-3cd5-425c-8a5f-be0d633b3125
+		summarizeBy: none
+		sourceColumn: seller_lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column seller_lng
+		dataType: double
+		lineageTag: 0b1ec683-3175-4393-8d39-0965cd5b0186
+		summarizeBy: none
+		sourceColumn: seller_lng
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column orders_in_scope
+		dataType: double
+		lineageTag: d179761a-2ce7-4103-b025-d3c63c3e5837
+		summarizeBy: none
+		sourceColumn: orders_in_scope
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_rate
+		dataType: double
+		lineageTag: 177171cf-19c0-4609-9738-a35d9db5f005
+		summarizeBy: none
+		sourceColumn: late_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column median_days
+		dataType: double
+		lineageTag: 12319d89-341d-4a00-aa2c-2e000fd1e204
+		summarizeBy: none
+		sourceColumn: median_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition gold_dim_seller = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("mktzvxsfoaxe3duyayhcgg4eca-7xyv7gdhv6xuldoauelc6jxiie.datawarehouse.fabric.microsoft.com", "lh_olist"),
+				    dbo_gold_dim_seller = Source{[Schema="dbo",Item="gold_dim_seller"]}[Data]
+				in
+				    dbo_gold_dim_seller
+

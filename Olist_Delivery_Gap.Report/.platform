@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Olist_Delivery_Gap"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cc21cc7e-2058-42ca-b0a8-98cda6d9caa5"
+  }
+}

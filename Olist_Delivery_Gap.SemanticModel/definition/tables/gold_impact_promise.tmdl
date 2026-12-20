@@ -1,0 +1,61 @@
+table gold_impact_promise
+	lineageTag: 3e94ec9c-7e0a-49d1-ac0c-77addfb8ba4f
+
+	column extra_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 254bde66-f949-484b-a6a3-9d590093db11
+		summarizeBy: none
+		sourceColumn: extra_days
+
+		annotation SummarizationSetBy = User
+
+	column promise_days_today
+		dataType: double
+		lineageTag: 3222a649-90b9-4778-81f6-779fc3a41fc1
+		summarizeBy: none
+		sourceColumn: promise_days_today
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column promise_days_after
+		dataType: double
+		lineageTag: 042cb334-ec2a-4013-bb6e-d44368eb619c
+		summarizeBy: none
+		sourceColumn: promise_days_after
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column promise_days_southeast
+		dataType: double
+		lineageTag: b1afcecf-b99f-4a3c-8fa1-1ba2bd453960
+		summarizeBy: none
+		sourceColumn: promise_days_southeast
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share_of_northeast_orders_on_long_routes
+		dataType: double
+		lineageTag: a74302c8-df38-4ee1-9921-ada632789975
+		summarizeBy: none
+		sourceColumn: share_of_northeast_orders_on_long_routes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition gold_impact_promise = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("mktzvxsfoaxe3duyayhcgg4eca-7xyv7gdhv6xuldoauelc6jxiie.datawarehouse.fabric.microsoft.com", "lh_olist"),
+				    dbo_gold_impact_promise = Source{[Schema="dbo",Item="gold_impact_promise"]}[Data]
+				in
+				    dbo_gold_impact_promise
+

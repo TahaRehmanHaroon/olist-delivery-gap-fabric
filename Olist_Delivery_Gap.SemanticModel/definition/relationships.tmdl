@@ -1,0 +1,12 @@
+relationship 55bd684a-0715-e478-2d2b-2346a15a216b
+	fromColumn: gold_fact_orders.customer_state
+	toColumn: gold_dim_region.state
+
+relationship 983e11f9-da2b-6fb4-bcda-64888075913b
+	fromColumn: gold_fact_orders.seller_id
+	toColumn: gold_dim_seller.seller_id
+
+relationship 3d966fba-c713-c792-5bf2-fc6dff341597
+	fromColumn: gold_fact_orders.purchase_date
+	toColumn: gold_dim_date.date
+

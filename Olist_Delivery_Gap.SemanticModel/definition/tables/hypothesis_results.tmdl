@@ -1,0 +1,130 @@
+table hypothesis_results
+	lineageTag: a8185a6e-835b-4902-89a2-999120b6eb14
+
+	column id
+		dataType: string
+		lineageTag: b1f7e885-98e3-488f-a01d-5083287560ac
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column question
+		dataType: string
+		lineageTag: 4748d2bd-dabd-4992-a290-9922959c1cc5
+		summarizeBy: none
+		sourceColumn: question
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_focus
+		dataType: int64
+		formatString: 0
+		lineageTag: eb6536d3-34cb-4efe-bba3-e92b429b30bc
+		summarizeBy: none
+		sourceColumn: n_focus
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_other
+		dataType: int64
+		formatString: 0
+		lineageTag: 68ee34b2-2744-4aa9-b7b5-ba3314743174
+		summarizeBy: none
+		sourceColumn: n_other
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimate
+		dataType: double
+		formatString: 0.00
+		lineageTag: 78c0648a-2757-494a-9757-00c5693d1c64
+		summarizeBy: none
+		sourceColumn: estimate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit
+		dataType: string
+		lineageTag: b8471e76-f628-4b43-a207-48430ea3cfe1
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_low
+		dataType: double
+		formatString: 0.00
+		lineageTag: 3342c289-7c77-47ba-9dce-f3704acb7536
+		summarizeBy: none
+		sourceColumn: ci_low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_high
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8b2aec0a-936f-4b42-a0ee-837b06accd70
+		summarizeBy: none
+		sourceColumn: ci_high
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p_value
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 7681e869-891b-4863-bad8-05f411502990
+		summarizeBy: none
+		sourceColumn: p_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p_holm
+		dataType: double
+		formatString: 0.0000
+		lineageTag: e7f5cd83-8d76-4d89-8e86-e7559f009bf7
+		summarizeBy: none
+		sourceColumn: p_holm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'significant_at_0.05'
+		dataType: string
+		lineageTag: 335047e0-727f-4fae-8844-108c5d5d853f
+		summarizeBy: none
+		sourceColumn: significant_at_0.05
+
+		annotation SummarizationSetBy = Automatic
+
+	column note
+		dataType: string
+		lineageTag: 69d01cf9-842b-4773-b283-28a1c15ed149
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition hypothesis_results = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\tahar\Downloads\n8_section3_table.csv"),[Delimiter=",", Columns=12, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"id", type text}, {"question", type text}, {"n_focus", Int64.Type}, {"n_other", Int64.Type}, {"estimate", type number}, {"unit", type text}, {"ci_low", type number}, {"ci_high", type number}, {"p_value", type number}, {"p_holm", type number}, {"significant_at_0.05", type text}, {"note", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

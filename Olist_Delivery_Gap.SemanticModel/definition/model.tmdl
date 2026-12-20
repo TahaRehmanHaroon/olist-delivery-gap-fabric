@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["gold_dim_date","gold_dim_region","gold_dim_seller","gold_fact_orders","gold_impact_fix_a","gold_impact_fix_b","gold_impact_promise","gold_impact_summary","hypothesis_results"]
+
+annotation __TEdtr = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["ENSURE_TABLES_HAVE_RELATIONSHIPS","REDUCE_USAGE_OF_CALCULATED_TABLES","HIDE_FACT_TABLE_COLUMNS","UNNECESSARY_COLUMNS"]}
+
+ref table gold_dim_date
+ref table gold_dim_region
+ref table gold_dim_seller
+ref table gold_fact_orders
+ref table gold_impact_fix_a
+ref table gold_impact_fix_b
+ref table gold_impact_promise
+ref table gold_impact_summary
+ref table hypothesis_results
+ref table _Measures
+
+ref cultureInfo en-US
+

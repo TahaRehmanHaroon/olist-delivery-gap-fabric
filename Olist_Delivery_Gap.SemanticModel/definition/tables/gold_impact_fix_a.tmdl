@@ -1,0 +1,59 @@
+table gold_impact_fix_a
+	lineageTag: ceea9034-e515-42cc-b24d-f2303e164d7d
+
+	column extra_promise_days_on_long_routes
+		dataType: int64
+		formatString: 0
+		lineageTag: 9944cde8-40cf-49a6-b329-59e8098cd70f
+		summarizeBy: none
+		sourceColumn: extra_promise_days_on_long_routes
+
+		annotation SummarizationSetBy = User
+
+	column northeast_late_rate
+		dataType: double
+		lineageTag: 908b145c-aa34-431d-9680-b4d7f44087f1
+		summarizeBy: none
+		sourceColumn: northeast_late_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_orders_per_year
+		dataType: double
+		lineageTag: 368a8e7e-3966-4fe8-862c-c2a1d2a131a0
+		summarizeBy: none
+		sourceColumn: late_orders_per_year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_orders_avoided_per_year
+		dataType: double
+		lineageTag: 5bb0a817-90b2-451a-b3e4-d081cd6ee717
+		summarizeBy: none
+		sourceColumn: late_orders_avoided_per_year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reaches_southeast_level
+		dataType: string
+		lineageTag: 8df708ef-3dde-4935-8e56-7aedbf746d27
+		summarizeBy: none
+		sourceColumn: reaches_southeast_level
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_impact_fix_a = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("mktzvxsfoaxe3duyayhcgg4eca-7xyv7gdhv6xuldoauelc6jxiie.datawarehouse.fabric.microsoft.com", "lh_olist"),
+				    dbo_gold_impact_fix_a = Source{[Schema="dbo",Item="gold_impact_fix_a"]}[Data]
+				in
+				    dbo_gold_impact_fix_a
+

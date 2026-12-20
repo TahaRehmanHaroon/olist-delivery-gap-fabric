@@ -1,0 +1,89 @@
+table gold_impact_summary
+	lineageTag: 475d5b57-a723-495c-8080-46ac99dfdd84
+
+	column scenario_key
+		dataType: string
+		lineageTag: 1c0e475c-58d2-43e9-bb2b-a7f06765f9c4
+		summarizeBy: none
+		sourceColumn: scenario_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenario
+		dataType: string
+		lineageTag: b18656f3-c6cc-4ae0-a6df-b6bed297cd39
+		summarizeBy: none
+		sourceColumn: scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column change
+		dataType: string
+		lineageTag: 250e7b36-b03b-4339-867d-48d2dfa78fa6
+		summarizeBy: none
+		sourceColumn: change
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_orders_per_year
+		dataType: double
+		lineageTag: ce501f30-e0f2-43af-abf0-1bdf5757c176
+		summarizeBy: none
+		sourceColumn: late_orders_per_year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avoided_per_year
+		dataType: double
+		lineageTag: 71460320-f68b-4f45-abdd-f629227f46d0
+		summarizeBy: none
+		sourceColumn: avoided_per_year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share_of_northeast_late_orders
+		dataType: double
+		lineageTag: 2286de29-97c4-42f2-8ebc-43f141f3043d
+		summarizeBy: none
+		sourceColumn: share_of_northeast_late_orders
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column northeast_late_rate
+		dataType: double
+		lineageTag: 28f3058b-5927-4ffd-a797-4b7b8244e727
+		summarizeBy: none
+		sourceColumn: northeast_late_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_headline
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a2a1f9a-f6f7-4d48-bfc2-db7489797f16
+		summarizeBy: none
+		sourceColumn: is_headline
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_impact_summary = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("mktzvxsfoaxe3duyayhcgg4eca-7xyv7gdhv6xuldoauelc6jxiie.datawarehouse.fabric.microsoft.com", "lh_olist"),
+				    dbo_gold_impact_summary = Source{[Schema="dbo",Item="gold_impact_summary"]}[Data]
+				in
+				    dbo_gold_impact_summary
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

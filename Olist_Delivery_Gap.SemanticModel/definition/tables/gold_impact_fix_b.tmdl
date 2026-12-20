@@ -1,0 +1,91 @@
+table gold_impact_fix_b
+	lineageTag: 6e74a85f-0fb0-43e5-abce-686f9124bad6
+
+	column shift_points
+		dataType: int64
+		formatString: 0
+		lineageTag: b9274ac3-40fe-463f-a071-947ff457af78
+		summarizeBy: none
+		sourceColumn: shift_points
+
+		annotation SummarizationSetBy = User
+
+	column orders_moved_per_year
+		dataType: double
+		lineageTag: 6a3cf98b-422c-4f15-b723-93586477bd4a
+		summarizeBy: none
+		sourceColumn: orders_moved_per_year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share_of_target_category_orders_moved
+		dataType: double
+		lineageTag: 7b7e2c92-9d69-4242-a590-f176a089531c
+		summarizeBy: none
+		sourceColumn: share_of_target_category_orders_moved
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column new_northeast_seller_share
+		dataType: double
+		lineageTag: 696e9f5a-b345-483f-a295-2ae0cd8396a8
+		summarizeBy: none
+		sourceColumn: new_northeast_seller_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_orders_avoided_low
+		dataType: double
+		lineageTag: f222c3c5-a913-437d-ab06-3dd8e70f077b
+		summarizeBy: none
+		sourceColumn: late_orders_avoided_low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_orders_avoided_expected
+		dataType: double
+		lineageTag: b491e729-58de-4a5c-b65b-f9eb176443c9
+		summarizeBy: none
+		sourceColumn: late_orders_avoided_expected
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column northeast_late_rate_after_expected
+		dataType: double
+		lineageTag: 0cc0b8fd-2420-4d59-b4a4-2b237f4f3de2
+		summarizeBy: none
+		sourceColumn: northeast_late_rate_after_expected
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column northeast_sellers_needed_at_typical_volume
+		dataType: double
+		lineageTag: 9ff32055-5332-49f0-bb65-4b9de8672855
+		summarizeBy: none
+		sourceColumn: northeast_sellers_needed_at_typical_volume
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition gold_impact_fix_b = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("mktzvxsfoaxe3duyayhcgg4eca-7xyv7gdhv6xuldoauelc6jxiie.datawarehouse.fabric.microsoft.com", "lh_olist"),
+				    dbo_gold_impact_fix_b = Source{[Schema="dbo",Item="gold_impact_fix_b"]}[Data]
+				in
+				    dbo_gold_impact_fix_b
+

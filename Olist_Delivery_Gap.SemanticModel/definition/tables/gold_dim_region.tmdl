@@ -1,0 +1,59 @@
+table gold_dim_region
+	lineageTag: 4f59a7d4-88db-4c7c-af78-09c8b49d66a1
+
+	column state
+		dataType: string
+		isKey
+		lineageTag: ffccbf0f-9417-40fc-affe-5d37a13bae89
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: bfc3d4c7-d5de-414d-a6ea-a1657e3b3958
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_focus_region
+		dataType: int64
+		formatString: 0
+		lineageTag: 32808c60-612a-41df-8b5e-8af8152450a9
+		summarizeBy: none
+		sourceColumn: is_focus_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_reference_region
+		dataType: int64
+		formatString: 0
+		lineageTag: bef97db1-05fa-4261-9a07-d71d252bb5d0
+		summarizeBy: none
+		sourceColumn: is_reference_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_lat = SWITCH ( gold_dim_region[state], "AC", -9.97, "AL", -9.67, "AP", 0.03, "AM", -3.12, "BA", -12.97, "CE", -3.73, "DF", -15.78, "ES", -20.32, "GO", -16.68, "MA", -2.53, "MT", -15.60, "MS", -20.47, "MG", -19.92, "PA", -1.46, "PB", -7.12, "PR", -25.43, "PE", -8.05, "PI", -5.09, "RJ", -22.91, "RN", -5.79, "RS", -30.03, "RO", -8.76, "RR", 2.82, "SC", -27.60, "SP", -23.55, "SE", -10.91, "TO", -10.18, BLANK() )
+		dataType: double
+		lineageTag: 9a31d049-7d78-4f1a-a392-cf36cd4f3595
+		dataCategory: Latitude
+		summarizeBy: none
+
+	column state_lng = SWITCH ( gold_dim_region[state], "AC", -67.81, "AL", -35.74, "AP", -51.07, "AM", -60.02, "BA", -38.50, "CE", -38.52, "DF", -47.93, "ES", -40.34, "GO", -49.25, "MA", -44.30, "MT", -56.10, "MS", -54.62, "MG", -43.94, "PA", -48.50, "PB", -34.86, "PR", -49.27, "PE", -34.88, "PI", -42.80, "RJ", -43.17, "RN", -35.21, "RS", -51.22, "RO", -63.90, "RR", -60.67, "SC", -48.55, "SP", -46.63, "SE", -37.07, "TO", -48.33, BLANK() )
+		dataType: double
+		lineageTag: d7425321-203e-45f2-b2e2-a9a62e7efd0e
+		dataCategory: Longitude
+		summarizeBy: none
+
+	partition gold_dim_region = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("mktzvxsfoaxe3duyayhcgg4eca-7xyv7gdhv6xuldoauelc6jxiie.datawarehouse.fabric.microsoft.com", "lh_olist"),
+				    dbo_gold_dim_region = Source{[Schema="dbo",Item="gold_dim_region"]}[Data]
+				in
+				    dbo_gold_dim_region
+

@@ -1,0 +1,372 @@
+table gold_fact_orders
+	lineageTag: 894ee69b-f652-400a-af3b-4bbf0a56d3fa
+
+	column order_id
+		dataType: string
+		lineageTag: f2233f5e-b9bf-4750-90d7-505e9a4bfabe
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: a0c26780-88c1-48d4-9efb-707d025d7bd6
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: d3791441-68be-4309-ae02-b8dff7441501
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_ts
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		isAvailableInMdx: false
+		lineageTag: 9686b721-1cfd-4da4-86cd-f9393e271c64
+		summarizeBy: none
+		sourceColumn: purchase_ts
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_customer_ts
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		isAvailableInMdx: false
+		lineageTag: b6d9415b-9ae8-4566-b006-2af1bc6bb4df
+		summarizeBy: none
+		sourceColumn: delivered_customer_ts
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_delivery_ts
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		isAvailableInMdx: false
+		lineageTag: 779c5748-0fd3-4c69-b1f3-3c810a777611
+		summarizeBy: none
+		sourceColumn: estimated_delivery_ts
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_month
+		dataType: string
+		lineageTag: 62a7aa3a-b8ab-493f-8d38-0feb9c4088c5
+		summarizeBy: none
+		sourceColumn: purchase_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_zip_code_prefix
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: bb3bd326-1112-47ff-a6fe-8528becb55c4
+		summarizeBy: none
+		sourceColumn: customer_zip_code_prefix
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		isHidden
+		lineageTag: d40e1846-419a-4dcd-8c12-1bf75042e5f6
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_region
+		dataType: string
+		lineageTag: 5a781fde-6dfd-4f0a-9249-1520c80e76d1
+		summarizeBy: none
+		sourceColumn: customer_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		isHidden
+		lineageTag: 8c8e64d9-e687-4b8e-9d02-2a5d8161c2b6
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_zip_code_prefix
+		dataType: string
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 822625bb-e1b1-41c5-a26f-035ad1ee6a4d
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: fc06e159-3f29-430b-98df-c8e188f8d9e9
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_region
+		dataType: string
+		lineageTag: e0020028-cea2-4a38-8ddc-33a024ea2c7d
+		summarizeBy: none
+		sourceColumn: seller_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: double
+		lineageTag: 3be527e5-0df6-42ba-855c-ce158c58f40b
+		summarizeBy: none
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column item_value
+		dataType: double
+		lineageTag: fd479ac1-4978-4f25-b506-de8697c4dd8a
+		summarizeBy: none
+		sourceColumn: item_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: 9b54c210-fdaa-4b2d-9d00-b4610334eb3b
+		summarizeBy: none
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column n_items
+		dataType: double
+		lineageTag: f89d84f7-ced2-497a-b2ea-bb98a9618f5f
+		summarizeBy: none
+		sourceColumn: n_items
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column main_category
+		dataType: string
+		lineageTag: 17bdf116-6129-4eb9-ae12-cd28e0020a4b
+		summarizeBy: none
+		sourceColumn: main_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column c_lat
+		dataType: double
+		lineageTag: 12618f31-5d58-42ec-b84e-3a6283ea7c2d
+		summarizeBy: none
+		sourceColumn: c_lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column c_lng
+		dataType: double
+		lineageTag: f8439247-e7f1-4cd4-860d-db531766279b
+		summarizeBy: none
+		sourceColumn: c_lng
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column s_lat
+		dataType: double
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: cfda6cda-d510-49eb-8f26-dd45d071a085
+		summarizeBy: sum
+		sourceColumn: s_lat
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column s_lng
+		dataType: double
+		isHidden
+		isAvailableInMdx: false
+		lineageTag: 1c81686c-8730-421d-9f66-b9f559ada0ac
+		summarizeBy: sum
+		sourceColumn: s_lng
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column distance_km
+		dataType: double
+		lineageTag: 43c03a3f-b076-4c88-ae3e-987bb4eacb2a
+		summarizeBy: none
+		sourceColumn: distance_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dist_band
+		dataType: string
+		lineageTag: 09f70367-f811-43c5-b069-0c88f934b741
+		summarizeBy: none
+		sourceColumn: dist_band
+		sortByColumn: dist_band_order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column same_region
+		dataType: int64
+		formatString: 0
+		lineageTag: adb323c3-e48f-474b-9c70-7602a8cdb7bc
+		summarizeBy: none
+		sourceColumn: same_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_days
+		dataType: double
+		lineageTag: fc3a3246-bb5e-430f-9b1d-d22580995e57
+		summarizeBy: none
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column estimated_days
+		dataType: double
+		lineageTag: b79cd9b2-58ff-422f-8113-827a317f9390
+		summarizeBy: none
+		sourceColumn: estimated_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column days_vs_estimate
+		dataType: double
+		lineageTag: a7bc231c-6421-4ff0-bd17-bfc9e68a6daa
+		summarizeBy: none
+		sourceColumn: days_vs_estimate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_late
+		dataType: double
+		lineageTag: 156a8387-ba8e-4165-b515-6deecbe3bef0
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column low_review
+		dataType: double
+		lineageTag: 22e00626-9e97-412d-b6e8-72ecb8d94702
+		summarizeBy: none
+		sourceColumn: low_review
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column purchase_date
+		dataType: dateTime
+		isHidden
+		formatString: mm/dd/yyyy
+		lineageTag: f8347a8c-81ef-4e6c-b763-f57a99beeb14
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column dist_band_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 89140129-0cf1-4396-a1fd-4cd5faf64dbb
+		summarizeBy: none
+		sourceColumn: dist_band_order
+
+		annotation SummarizationSetBy = User
+
+	column seller_location_label = IF ( gold_fact_orders[same_region] = 1, "Local seller", "Other-region seller" )
+		dataType: string
+		lineageTag: bb9b8ed9-c549-4cf9-8e4b-a0063a6aed4a
+
+	partition gold_fact_orders = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("mktzvxsfoaxe3duyayhcgg4eca-7xyv7gdhv6xuldoauelc6jxiie.datawarehouse.fabric.microsoft.com", "lh_olist"),
+				    dbo_gold_fact_orders = Source{[Schema="dbo",Item="gold_fact_orders"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(dbo_gold_fact_orders, each ([in_scope] = 1) and ([sparse_month] = 0)),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"in_scope", "sparse_month"}),
+				    #"Added Custom" = Table.AddColumn(#"Removed Columns", "purchase_date", each DateTime.Date([purchase_ts])),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom",{{"purchase_date", type date}}),
+				    #"Added Custom1" = Table.AddColumn(#"Changed Type", "dist_band_order", each if [dist_band] = "0-100" then 1
+				else if [dist_band] = "100-250" then 2
+				else if [dist_band] = "250-500" then 3
+				else if [dist_band] = "500-1000" then 4
+				else if [dist_band] = "1000-1500" then 5
+				else if [dist_band] = "1500-2000" then 6
+				else if [dist_band] = "2000-3000" then 7
+				else if [dist_band] = "3000+" then 8
+				else null),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom1",{{"dist_band_order", Int64.Type}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
